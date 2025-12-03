@@ -3,11 +3,11 @@
 **WORKFLOW GUIDELINES TO KEEP MAIN CLEAN**
 Guidelines supported by @model{chatgpt-5.1}
 
-1. Clone the repository to local machine
+1. Clone the repository to your local machine
 git clone <repo-url>
 cd global-framing-project
 
-2. Always start make sure local main is up to date before starting a new branch
+2. Always start by making sure local main is up to date before starting a new branch
 git checkout main
 git pull origin main
 
@@ -24,7 +24,7 @@ git commit -m "Added guidelines for download" # to commit
 6. Push your branch to GitHub
 git push -u origin <branch-name>
 
-7. Create a Pull Request (PR)
+7. Create a Pull Request 
 - Go to GitHub
 - Select your branch
 - Click Compare & pull request.
