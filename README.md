@@ -1,4 +1,4 @@
-**Global Framing: Analyzing Front-Page Headlines and Internet Comments on the same Global Issues**
+**Global Framing: Analyzing Front-Page Headlines and Internet Comments on Global Issues**
 
 **WORKFLOW GUIDELINES TO KEEP MAIN CLEAN**
 Guidelines supported by @model{chatgpt-5.1}
