@@ -1,4 +1,4 @@
-**Global Framing: Analyzing Front-Page Headlines**
+**Global Framing: Analyzing Front-Page Headlines on COVID-19**
 
 **WORKFLOW GUIDELINES TO KEEP MAIN CLEAN**
 Guidelines supported by @model{chatgpt-5.1}
