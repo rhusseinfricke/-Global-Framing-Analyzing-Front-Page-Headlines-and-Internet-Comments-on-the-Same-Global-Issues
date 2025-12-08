@@ -42,7 +42,7 @@ def scrape_france24():
     soup = BeautifulSoup(r.text, "html.parser")
 
     headlines = []
-    items = soup.get_all("h2") # TODO double check this is right
+    items = soup.find_all("h2") # TODO double check this is right
 
     for h in items: 
         text = h.get_text(strip=True)
