@@ -1,134 +1,159 @@
 import requests
 from bs4 import BeautifulSoup
 import pandas as pd
-from datetime import datetime
+from datetime import datetime, timedelta
+import time
 
-# Spanish news source scrapers
-def get_bbc_mundo_headlines():
+def scrape_wayback_machine(url, date_str):
+
+    wayback_url = f"https://web.archive.org/web/{date_str}/{url}"
+    try:
+        response = requests.get(wayback_url, timeout=10)
+        if response.status_code == 200:
+            return response.text
+        else:
+            print(f"No archive found for {url} on {date_str}")
+            return None
+    except Exception as e:
+        print(f"Error {e}")
+        return None
+
+
+def get_bbc_mundo_archive(date_str):
     url = "https://www.bbc.com/mundo"
-    response = requests.get(url)
-    soup = BeautifulSoup(response.text, "html.parser")
-
+    html = scrape_wayback_machine(url, date_str)
+    
+    if not html:
+        return []
+    
+    soup = BeautifulSoup(html, "html.parser")
     headlines_list = []
-    for heading in soup.find_all("h3"):
-        text = heading.get_text(strip=True)
-        if text:
-            headlines_list.append({"headline": text, "source": "BBC Mundo"})
+    
+    for tag in ["h1", "h2", "h3"]:
+        for heading in soup.find_all(tag):
+            text = heading.get_text(strip=True)
+            if text and len(text) > 20:  
+                headlines_list.append({
+                    "headline": text,
+                    "source": "BBC Mundo",
+                    "date": date_str
+                })
+    
     return headlines_list
 
 
-def get_el_pais_headlines():
+def get_el_pais_archive(date_str):
     url = "https://elpais.com"
-    response = requests.get(url)
-    soup = BeautifulSoup(response.text, "html.parser")
-
+    html = scrape_wayback_machine(url, date_str)
+    
+    if not html:
+        return []
+    
+    soup = BeautifulSoup(html, "html.parser")
     headlines_list = []
-    headings = soup.find_all("h2", {"class": "c_t"})
-    for heading in headings:
-        text = heading.get_text(strip=True)
-        if text:
-            headlines_list.append({"headline": text, "source": "El País"})
+    
+    for tag in ["h1", "h2", "h3"]:
+        for heading in soup.find_all(tag):
+            text = heading.get_text(strip=True)
+            if text and len(text) > 20:
+                headlines_list.append({
+                    "headline": text,
+                    "source": "El País",
+                    "date": date_str
+                })
+    
     return headlines_list
 
 
-def get_el_mundo_headlines():
-    url = "https://www.elmundo.es"
-    response = requests.get(url)
-    soup = BeautifulSoup(response.text, "html.parser")
+def scrape_covid_period_2020():
 
-    headlines_list = []
-    headings = soup.find_all("h2")
-    for heading in headings:
-        text = heading.get_text(strip=True)
-        if text:
-            headlines_list.append({"headline": text, "source": "El Mundo"})
-    return headlines_list
-
-
-def get_la_nacion_headlines():
-    url = "https://www.lanacion.com.ar"
-    response = requests.get(url)
-    soup = BeautifulSoup(response.text, "html.parser")
-
-    headlines_list = []
-    headings = soup.find_all("h2")
-    for heading in headings:
-        text = heading.get_text(strip=True)
-        if text:
-            headlines_list.append({"headline": text, "source": "La Nación"})
-    return headlines_list
-
-
-# COVID-19 related keywords
-COVID_TERMS_ENGLISH = [
-    "covid", "coronavirus", "covid-19", "pandemic", "virus",
-    "omicron", "delta", "vaccine", "vaccination", "booster",
-    "lockdown", "cases", "infection", "death toll", "hospital"
-]
-
-COVID_TERMS_SPANISH = [
-    "covid", "coronavirus", "covid-19", "pandemia", "virus",
-    "ómicron", "omicron", "delta", "vacuna", "vacunación",
-    "confinamiento", "cuarentena", "casos", "contagio", "infección",
-    "muertes", "fallecidos", "hospital", "sanitario", "sanitaria"
-]
-
-def check_covid_mention(headline_text):
-    lowercase_text = headline_text.lower()
     
-    # Check English terms
-    for term in COVID_TERMS_ENGLISH:
-        if term in lowercase_text:
-            return True
+    important_dates = [
+        "20200315",  # Mid-March = lockdowns begin
+        "20200401",  # April = peak of first wave in the eastern 
+        "20200515",  # May = initial reopening discussions
+        "20200701",  # July = summer
+        "20200915",  # September = second wave start
+        "20201101",  # November = second wave peak
+        "20201215",  # Mid-December = vaccine rollouts begin
+    ]
     
-    # Check Spanish terms
-    for term in COVID_TERMS_SPANISH:
-        if term in lowercase_text:
-            return True
-    
-    return False
-
-
-def extract_covid_headlines(source_file="data/spanish_headlines.csv",
-                            target_file="data/spanish_covid_headlines.csv"):
-    headlines_df = pd.read_csv(source_file)
-    only_covid = headlines_df[headlines_df["headline"].apply(check_covid_mention)]
-    only_covid.to_csv(target_file, index=False)
-    print(f"Saved the Spanish COVID-19 headlines {target_file}")
-
-
-def scrape_spanish_news():
     all_headlines = []
     
-    try:
-        all_headlines.extend(get_bbc_mundo_headlines())
-    except Exception as err:
-        print(f"Error scraping BBC Mundo: {err}")
+    for date in important_dates:
+        print(f"\nScraping headlines from {date}...")
+        
+        # BBC Mundo
+        try:
+            bbc_headlines = get_bbc_mundo_archive(date)
+            all_headlines.extend(bbc_headlines)
+            print(f"  BBC Mundo {len(bbc_headlines)} headlines")
+            time.sleep(2)  
+        except Exception as e:
+            print(f"  BBC Mundo error {e}")
+        
+        # El País
+        try:
+            elpais_headlines = get_el_pais_archive(date)
+            all_headlines.extend(elpais_headlines)
+            print(f"  El País {len(elpais_headlines)} headlines")
+            time.sleep(2)
+        except Exception as e:
+            print(f"  El País error {e}")
     
-    try:
-        all_headlines.extend(get_el_pais_headlines())
-    except Exception as err:
-        print(f"Error scraping El País: {err}")
+    return all_headlines
+
+
+def filter_covid_headlines(headlines_list):
+    covid_keywords = [
+        "covid", "covid-19", "coronavirus", "sars-cov-2",
+        "pandemia", "pandemic",
+        "cuarentena", "quarantine", "confinamiento", "lockdown",
+        "vacuna", "vaccine", "pfizer", "moderna",
+        "contagio", "contagios", "infectados",
+        "oms", "who", "sanidad", "salud pública"
+    ]
     
-    try:
-        all_headlines.extend(get_el_mundo_headlines())
-    except Exception as err:
-        print(f"Error scraping El Mundo: {err}")
+    covid_headlines = []
+    for item in headlines_list:
+        headline_lower = item["headline"].lower()
+        if any(keyword in headline_lower for keyword in covid_keywords):
+            covid_headlines.append(item)
     
-    try:
-        all_headlines.extend(get_la_nacion_headlines())
-    except Exception as err:
-        print(f"Error scraping La Nación: {err}")
+    return covid_headlines
 
-    headlines_df = pd.DataFrame(all_headlines)
-    headlines_df["language"] = "Spanish"
-    headlines_df["date_collected"] = datetime.now().date()
 
-    # Save the headlines
-    headlines_df.to_csv("data/spanish_headlines.csv", index=False)
-    print("Saved the Spanish headlines to data/spanish_headlines.csv")
+def main():
+    print("="*60)
+    print("Spanish COVID-19 Archive Scraper")
+    print("Using Internet Archive's Wayback Machine")
+    print("="*60)
+    
+    all_headlines = scrape_covid_period_2020()
+    
+    print(f"\n\nTotal headlines scraped is {len(all_headlines)}")
+    
+    covid_headlines = filter_covid_headlines(all_headlines)
+    print(f"COVID-19 headlines found {len(covid_headlines)}")
+    
+    if covid_headlines:
+        df = pd.DataFrame(covid_headlines)
+        
+        df["language"] = "Spanish"
+        
+        # Reorder columns
+        df = df[["headline", "source", "language", "date"]]
+        
+        output_path = "data/spanish_covid_headlines_2020.csv"
+        df.to_csv(output_path, index=False)
+        print(f"\n✓ Saved {len(covid_headlines)} COVID-19 headlines to {output_path}")
+        
+        # Show sample
+        print("\nSample headlines")
+        for i, row in df.head(10).iterrows():
+            print(f"  [{row['date']}] {row['headline'][:80]}...")
+    else:
+        print("\n No COVID-19 headlines found")
 
-    # Filter and save COVID headlines
-    only_covid = headlines_df[headlines_df["headline"].apply(check_covid_mention)]
-    only_covid.to_csv("data/spanish_covid_headlines.csv", index=False)
-    print("Saved the Spanish COVID-19 headlines to data/spanish_covid_headlines.csv")
+if __name__ == "__main__":
+    main()
