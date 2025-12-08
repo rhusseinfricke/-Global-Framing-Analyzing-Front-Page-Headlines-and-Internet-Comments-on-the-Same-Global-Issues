@@ -5,7 +5,8 @@ from datetime import datetime
 
 # SCRAPERS for FRENCH NEWS WEBSITES 
 def scrape_lemonde(): 
-    url = "https://www.lemonde.fr/?preferred_lang=fr"
+    #url = "https://www.lemonde.fr/?preferred_lang=fr"
+    url = "https://www.lemonde.fr/sante/"
     r = requests.get(url)
     soup = BeautifulSoup(r.text, "html.parser")
 
@@ -59,9 +60,12 @@ covid_keywords = [
 
 # TODO fill out covid keywords french 
 covid_keywords_french = [
-
-
+    "covid", "covid-19", "coronavirus", "pandemie", "pandémie", "virus",
+    "omicron", "delta", "vaccin", "vaccination", "rappel", "confinement",
+    "cas", "infection", "hospitalisation", "hôpital", "décès", "masque",
+    "test", "isolement", "quarantaine"
 ]
+
 
 def is_covid_related(text): 
     text_lower = text.lower()
