@@ -1,0 +1,57 @@
+import re 
+import json
+import pandas as pd
+from source.preprocessing import ( # couldn't find source 
+    remove_punctuation,
+    normalize_whitespace,
+    drop_short_headlines,
+    lowercase
+)
+
+# French stopwords 
+
+# TODO fill in french stopwords
+french_stopwords = {
+    "être", "avoir", "a", "au", "aux", "avec", "ce",
+    "ces", "dans", "de", "des", "du", "elle", "en",
+    "et", "eux", "il", "je", "la", "le", "leur",
+    "lui", "ma", "mais", "me", "même", "mes", "moi",
+    "mon", "ne", "nos", "notre", "nous", "on", "ou",
+    "où", "par", "pas", "pour", "qu", "que", "qui",
+    "sa", "se", "ses", "son", "sur", "ta", "te", "tes",
+    "toi", "ton", "tu", "un", "une", "vos", "votre",
+    "vous", "c", "d", "j", "l", "à", "m", "n", "s", 
+    "t", "y"
+}
+
+
+def remove_french_stopwords(text):
+    tokens = text.split()
+    filtered = [word for word in tokens if word not in french_stopwords]
+    return " ".join(filtered)
+
+def remove_accents(text):
+    ACCENT_REPLACEMENTS = {
+        "á": "a", "à": "a", "é": "e", "è": "e", 
+        "í": "i", "ó": "o", "ú": "u", "ü": "u",
+        "â": "a", "ê": "e", "î": "i", "ô": "o", "û": "u",
+        "œ": "oe", "ç": "c", "ä": "a", "ë": "e", "ï": "i", "ö": "o", "ü": "u"
+    }
+    for accented, plain in ACCENT_REPLACEMENTS.items():
+        text = text.replace(accented, plain)
+    return text
+
+def preprocess_french_text(text): 
+    text = lowercase(text)
+    text = remove_punctuation(text)
+    text = normalize_whitespace(text)
+    text = remove_french_stopwords(text)
+    return text
+
+def preprocess_french_df(df): 
+    df = df.copy()
+    df["cleaned"] = df["headline"].apply(preprocess_french_text)
+    df = drop_short_headlines(df)
+    return df
+
+

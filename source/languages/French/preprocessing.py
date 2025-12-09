@@ -46,12 +46,12 @@ def preprocess_french_text(text):
     text = remove_punctuation(text)
     text = normalize_whitespace(text)
     text = remove_french_stopwords(text)
+    text = remove_accents(text)
     return text
 
-def preprocess_french_df(df): 
-    df = df.copy()
-    df["cleaned"] = df["headline"].apply(preprocess_french_text)
-    df = drop_short_headlines(df)
-    return df
-
+def process_french_dataframe(df):
+    df_processed = df.copy()
+    df_processed["cleaned"] = df_processed["headline"].apply(preprocess_french_text)
+    df_processed = drop_short_headlines(df_processed)
+    return df_processed
 
