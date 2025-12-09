@@ -1,11 +1,9 @@
-import re 
-import json
 import pandas as pd
-from source.preprocessing import ( # couldn't find source 
+from .source.preprocessing import (
     remove_punctuation,
+    lowercase,
     normalize_whitespace,
-    drop_short_headlines,
-    lowercase
+    drop_short_headlines
 )
 
 # French stopwords 
