@@ -1,109 +1,189 @@
 import requests
 from bs4 import BeautifulSoup
 import pandas as pd
-from datetime import datetime
+from datetime import datetime, timedelta
+import time
 
-# SCRAPERS for FRENCH NEWS WEBSITES 
-def scrape_lemonde(): 
-    #url = "https://www.lemonde.fr/?preferred_lang=fr"
+def scrape_wayback_machine(url, date_str):
+
+    wayback_url = f"https://web.archive.org/web/{date_str}/{url}"
+    try:
+        response = requests.get(wayback_url, timeout=10)
+        if response.status_code == 200:
+            return response.text
+        else:
+            print(f"No archive found for {url} on {date_str}")
+            return None
+    except Exception as e:
+        print(f"Error {e}")
+        return None
+
+
+def scrape_lemonde(date_str):
     url = "https://www.lemonde.fr/sante/"
-    r = requests.get(url)
-    soup = BeautifulSoup(r.text, "html.parser")
-
-    headlines = []
-    items = soup.find_all("p", class_="article__title") # TODO double check this is right
-
-    for h in items: 
-        text = h.get_text(strip=True)
-        if text:
-            headlines.append({"headline": text, "source": "Le Monde"})
+    html = scrape_wayback_machine(url, date_str)
     
-    return headlines
+    if not html:
+        return []
     
+    soup = BeautifulSoup(html, "html.parser")
+    headlines_list = []
+    
+    for tag in ["h1", "h2", "h3"]:
+        for heading in soup.find_all(tag):
+            text = heading.get_text(strip=True)
+            if text and len(text) > 20:  
+                headlines_list.append({
+                    "headline": text,
+                    "source": "Le Monde",
+                    "date": date_str
+                })
+    
+    return headlines_list
 
-def scrape_lefigaro(): 
+
+def scrape_lefigaro(date_str):
     url = "https://www.lefigaro.fr/"
-    r = requests.get(url)
-    soup = BeautifulSoup(r.text, "html.parser")
-
-    headlines = []
-    items = soup.find_all("h2") # TODO double check this is right 
-
-    for h in items: 
-        text = h.get_text(strip=True)
-        if text:
-            headlines.append({"headline": text, "source": "Le Figaro"})
-    return headlines
-
-
-        
-def scrape_france24(): 
-    url = "https://www.france24.com/fr/"
-    r = requests.get(url)
-    soup = BeautifulSoup(r.text, "html.parser")
-
-    headlines = []
-    items = soup.find_all("h2") # TODO double check this is right
-
-    for h in items: 
-        text = h.get_text(strip=True)
-        if text: 
-            headlines.append({"headline": text, "source": "France24"})
-    return headlines
-
-# COVID KEYWORD FILTERING 
-covid_keywords = [
-    "covid", "coronavirus", "covid-19", "pandemic", "virus",
-    "omicron", "delta", "vaccine", "vaccination", "booster",
-    "lockdown", "cases", "infection", "death toll", "hospital"
-]
-
-# TODO fill out covid keywords french 
-covid_keywords_french = [
-    "covid", "covid-19", "coronavirus", "pandemie", "pandémie", "virus",
-    "omicron", "delta", "vaccin", "vaccination", "rappel", "confinement",
-    "cas", "infection", "hospitalisation", "hôpital", "décès", "masque",
-    "test", "isolement", "quarantaine"
-]
-
-
-def is_covid_related(text): 
-    text_lower = text.lower()
-    if any(k in text_lower for k in covid_keywords):
-        return True
-    if any(k in text for k in covid_keywords_french):
-        return True
-    return False
-
-
-# FILTER FUNCTION 
-def filter_covid_headlines(input_csv="data/french_headlines.csv", 
-                           output_csv="data/french_covid_headlines.csv"):
+    html = scrape_wayback_machine(url, date_str)
     
-    df = pd.read_csv(input_csv)
-    covid_df = df[df["headline"].apply(is_covid_related)]
-    covid_df.to_csv(output_csv, index=False)
+    if not html:
+        return []
+    
+    soup = BeautifulSoup(html, "html.parser")
+    headlines_list = []
+    
+    for tag in ["h1", "h2", "h3"]:
+        for heading in soup.find_all(tag):
+            text = heading.get_text(strip=True)
+            if text and len(text) > 20:
+                headlines_list.append({
+                    "headline": text,
+                    "source": "Le Figaro",
+                    "date": date_str
+                })
+    
+    return headlines_list
 
-    print(f"Saved French COVID-19 headlines -> {output_csv}")
+def scrape_france24(date_str):
+    url = "https://www.france24.com/fr/"
+    html = scrape_wayback_machine(url, date_str)
+    
+    if not html:
+        return []
+    
+    soup = BeautifulSoup(html, "html.parser")
+    headlines_list = []
+    
+    for tag in ["h1", "h2", "h3"]:
+        for heading in soup.find_all(tag):
+            text = heading.get_text(strip=True)
+            if text and len(text) > 20:
+                headlines_list.append({
+                    "headline": text,
+                    "source": "France 24",
+                    "date": date_str
+                })
+    
+    return headlines_list
+
+def scrape_covid_period_2020():
+
+    
+    important_dates = [
+        "20200315",  # Mid-March = lockdowns begin
+        "20200401",  # April = peak of first wave in the eastern 
+        "20200515",  # May = initial reopening discussions
+        "20200701",  # July = summer
+        "20200915",  # September = second wave start
+        "20201101",  # November = second wave peak
+        "20201215",  # Mid-December = vaccine rollouts begin
+    ]
+    
+    all_headlines = []
+    
+    for date in important_dates:
+        print(f"\nScraping headlines from {date}...")
+        
+        # Le Monde
+        try:
+            lemonde_headlines = scrape_lemonde(date)
+            all_headlines.extend(lemonde_headlines)
+            print(f"  Le Monde {len(lemonde_headlines)} headlines")
+            time.sleep(2)  
+        except Exception as e:
+            print(f"  Le Monde error {e}")
+        
+        # Le Figaro
+        try:
+            lefigaro_headlines = scrape_lefigaro(date)
+            all_headlines.extend(lefigaro_headlines)
+            print(f"  Le Figaro {len(lefigaro_headlines)} headlines")
+            time.sleep(2)
+        except Exception as e:
+            print(f"  Le Figaro error {e}")
+
+         # France 24
+        try:
+            france24_headlines = scrape_france24(date)
+            all_headlines.extend(france24_headlines)
+            print(f"  France 24 {len(france24_headlines)} headlines")
+            time.sleep(2)
+        except Exception as e:
+            print(f"  France 24 error {e}")
+    
+    return all_headlines
 
 
-# COLLECT & FILTER FRENCH HEADLINES 
-def collect_all_french_headlines(): 
-    data = []
-    data.extend(scrape_lemonde())
-    data.extend(scrape_lefigaro())
-    data.extend(scrape_france24())
+def filter_covid_headlines(headlines_list):
+    covid_keywords = [
+        "covid", "covid-19", "coronavirus", "sars-cov-2",
+        "pandémie", "pandémique",
+        "quarantaine", "isolement", "confinement", "lockdown",
+        "vaccin", "vaccine", "pfizer", "moderna",
+        "contagion", "contagions", "infectés",
+        "oms", "who", "santé", "santé publique"
+    ]
+    
+    covid_headlines = []
+    for item in headlines_list:
+        headline_lower = item["headline"].lower()
+        if any(keyword in headline_lower for keyword in covid_keywords):
+            covid_headlines.append(item)
+    
+    return covid_headlines
 
-    df = pd.DataFrame(data)
-    df["language"] = "French"
-    df["data_collected"] = datetime.now().date()
 
-    # save raw headlines 
-    df.to_csv("data/french_headlines.csv", index=False)
-    print("Saved French headlines -> data/french_headlines.csv")
+def main():
+    print("="*60)
+    print("French COVID-19 Archive Scraper")
+    print("Using Internet Archive's Wayback Machine")
+    print("="*60)
+    
+    all_headlines = scrape_covid_period_2020()
+    
+    print(f"\n\nTotal headlines scraped is {len(all_headlines)}")
+    
+    covid_headlines = filter_covid_headlines(all_headlines)
+    print(f"COVID-19 headlines found {len(covid_headlines)}")
+    
+    if covid_headlines:
+        df = pd.DataFrame(covid_headlines)
+        
+        df["language"] = "French"
+        
+        # Reorder columns
+        df = df[["headline", "source", "language", "date"]]
+        
+        output_path = "data/french_covid_headlines_2020.csv"
+        df.to_csv(output_path, index=False)
+        print(f"\n✓ Saved {len(covid_headlines)} COVID-19 headlines to {output_path}")
+        
+        # Show sample
+        print("\nSample headlines")
+        for i, row in df.head(10).iterrows():
+            print(f"  [{row['date']}] {row['headline'][:80]}...")
+    else:
+        print("\n No COVID-19 headlines found")
 
-    # COVID headlines 
-    covid_df = df[df["headline"].apply(is_covid_related)]
-    covid_df.to_csv("data/french_covid_headlines.csv", index=False)
-    print("Saved French Covid-19 headlines -> data/french_covid_headlines.csv")
-
+if __name__ == "__main__":
+    main()
