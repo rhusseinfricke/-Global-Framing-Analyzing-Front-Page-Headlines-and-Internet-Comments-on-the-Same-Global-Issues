@@ -19,7 +19,7 @@ french_stopwords = {
     "sa", "se", "ses", "son", "sur", "ta", "te", "tes",
     "toi", "ton", "tu", "un", "une", "vos", "votre",
     "vous", "c", "d", "j", "l", "à", "m", "n", "s", 
-    "t", "y"
+    "t", "y", "les", "est"
 }
 
 

@@ -1,11 +1,9 @@
-import re 
-import json
 import pandas as pd
-from source.preprocessing import ( # couldn't find source 
+from source.preprocessing import (
     remove_punctuation,
+    lowercase,
     normalize_whitespace,
-    drop_short_headlines,
-    lowercase
+    drop_short_headlines
 )
 
 # French stopwords 
@@ -21,7 +19,7 @@ french_stopwords = {
     "sa", "se", "ses", "son", "sur", "ta", "te", "tes",
     "toi", "ton", "tu", "un", "une", "vos", "votre",
     "vous", "c", "d", "j", "l", "à", "m", "n", "s", 
-    "t", "y"
+    "t", "y", "les", "est"
 }
 
 
@@ -46,12 +44,12 @@ def preprocess_french_text(text):
     text = remove_punctuation(text)
     text = normalize_whitespace(text)
     text = remove_french_stopwords(text)
+    text = remove_accents(text)
     return text
 
-def preprocess_french_df(df): 
-    df = df.copy()
-    df["cleaned"] = df["headline"].apply(preprocess_french_text)
-    df = drop_short_headlines(df)
-    return df
-
+def process_french_dataframe(df):
+    df_processed = df.copy()
+    df_processed["cleaned"] = df_processed["headline"].apply(preprocess_french_text)
+    df_processed = drop_short_headlines(df_processed)
+    return df_processed
 
