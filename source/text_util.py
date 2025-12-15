@@ -15,6 +15,7 @@ import json
 """The functions defined here are used in run_clean_file.py script.
 The functions defined here are for stop word removal and cleaning for
 the Arabic code
+Code from @model{ChatGpt5.1} was commented out if it is not being used
 """
 
 # def _try_import_stop_words_pkg():
@@ -40,6 +41,7 @@ the Arabic code
 
 
 # Minimal built-in fallbacks for a couple of languages (extend as needed)
+
 _MINIMAL_FALLBACK = {
     # "english": [
     #     "the", "and", "is", "in", "it", "of", "to", "a", "for", "on", "that", "with"
@@ -78,15 +80,7 @@ def clean_text(text: str,
                min_token_len: int = 2,
                return_tokens: bool = False) -> Union[str, List[str]]:
     """
-    Basic cleaning + stopword removal.
-
-    Parameters:
-      - text: input string
-      - lang: 'arabic' or 'english' (used to select stopwords; Arabic path preserves case)
-      - remove_stopwords: whether to filter stopwords
-      - min_token_len: minimum token length to keep
-      - return_tokens: if True return list of tokens; else return joined cleaned string
-
+    Cleaning and stopword removal.
     Returns: cleaned string or list of tokens
     """
     if text is None:
