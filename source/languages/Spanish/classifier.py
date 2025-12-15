@@ -19,6 +19,9 @@ sentiment_dictionary = {
 }
 
 def calculate_sentiment(text):
+    
+    #Calculate aggregate sentiment score
+    
     total_score = 0.0
     for term, value in sentiment_dictionary.items():
         if term in text:
@@ -26,6 +29,9 @@ def calculate_sentiment(text):
     return total_score
 
 def label_sentiment(score):
+    
+    #Classify sentiment score into categories 
+    
     THRESHOLD = 0.05
     if score > THRESHOLD:
         return "Positivo"
@@ -34,6 +40,8 @@ def label_sentiment(score):
     return "Neutral"
 
 def sentiment_analysis(df):
+    
+    #Apply sentiment analysis to DataFrame with 'cleaned' column
     result_df = df.copy()
     result_df["sentiment_score"] = result_df["cleaned"].apply(calculate_sentiment)
     result_df["sentiment_label"] = result_df["sentiment_score"].apply(label_sentiment)

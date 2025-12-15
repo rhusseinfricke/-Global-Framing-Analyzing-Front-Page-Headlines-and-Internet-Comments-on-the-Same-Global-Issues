@@ -4,6 +4,7 @@ import pandas as pd
 from datetime import datetime, timedelta
 import time
 
+#Uses wayback machine to scrape headlines from archives
 def scrape_wayback_machine(url, date_str):
 
     wayback_url = f"https://web.archive.org/web/{date_str}/{url}"
@@ -18,7 +19,7 @@ def scrape_wayback_machine(url, date_str):
         print(f"Error {e}")
         return None
 
-
+#scrape headlines from BBC Mundo 
 def get_bbc_mundo_archive(date_str):
     url = "https://www.bbc.com/mundo"
     html = scrape_wayback_machine(url, date_str)
@@ -29,6 +30,7 @@ def get_bbc_mundo_archive(date_str):
     soup = BeautifulSoup(html, "html.parser")
     headlines_list = []
     
+    # Extract headlines from multiple levels of headings
     for tag in ["h1", "h2", "h3"]:
         for heading in soup.find_all(tag):
             text = heading.get_text(strip=True)
@@ -41,7 +43,7 @@ def get_bbc_mundo_archive(date_str):
     
     return headlines_list
 
-
+#scrapes headlines from el pais
 def get_el_pais_archive(date_str):
     url = "https://elpais.com"
     html = scrape_wayback_machine(url, date_str)
@@ -65,9 +67,10 @@ def get_el_pais_archive(date_str):
     return headlines_list
 
 
+# Scrapes headlines from key dates during COVID-19 pandemic in 2020
 def scrape_covid_period_2020():
 
-    
+    # Key dates capturing major phases of COVID-19 pandemic
     important_dates = [
         "20200315",  # Mid-March = lockdowns begin
         "20200401",  # April = peak of first wave in the eastern 
@@ -104,6 +107,7 @@ def scrape_covid_period_2020():
     return all_headlines
 
 
+# Filter headlines for COVID-19 related content by matching given keywords
 def filter_covid_headlines(headlines_list):
     covid_keywords = [
         "covid", "covid-19", "coronavirus", "sars-cov-2",
@@ -129,26 +133,29 @@ def main():
     print("Using Internet Archive's Wayback Machine")
     print("="*60)
     
+    # Scrape all headlines from specified dates
     all_headlines = scrape_covid_period_2020()
     
     print(f"\n\nTotal headlines scraped is {len(all_headlines)}")
     
+    # Filter for COVID-19 specific content
     covid_headlines = filter_covid_headlines(all_headlines)
     print(f"COVID-19 headlines found {len(covid_headlines)}")
     
+    # Save to CSV if there are results
     if covid_headlines:
         df = pd.DataFrame(covid_headlines)
         
         df["language"] = "Spanish"
         
-        # Reorder columns
+        # Reorder columns for consistency
         df = df[["headline", "source", "language", "date"]]
         
         output_path = "data/spanish_covid_headlines_2020.csv"
         df.to_csv(output_path, index=False)
         print(f"\n✓ Saved {len(covid_headlines)} COVID-19 headlines to {output_path}")
         
-        # Show sample
+        # Display sample results
         print("\nSample headlines")
         for i, row in df.head(10).iterrows():
             print(f"  [{row['date']}] {row['headline'][:80]}...")
