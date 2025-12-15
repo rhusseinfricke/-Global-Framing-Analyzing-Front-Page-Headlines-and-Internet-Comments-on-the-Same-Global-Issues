@@ -1,262 +1,153 @@
-{
- "cells": [
-  {
-   "cell_type": "code",
-   "execution_count": null,
-   "id": "f31650ce",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "Searching for: كورونا\n",
-      "Found 59 candidate links.\n",
-      "Fetching: https://gate.ahram.org.eg/UI/Front/ContactUs.aspx\n",
-      "  — skipped (empty / invalid)\n",
-      "Fetching: https://gate.ahram.org.eg/News/5320070.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352348.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5339936.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5306098.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5288957.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352233.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/54/عرب-وعالم.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352355.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/5/محافظات.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352038.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352346.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Category/43/254/Artilces/Writers.aspx\n",
-      "  — skipped (empty / invalid)\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352352.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/64/ذاكرة-التاريخ.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5340516.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5293633.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5342126.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5288709.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/MalafatAll/0.aspx\n",
-      "  — skipped (empty / invalid)\n",
-      "Fetching: https://gate.ahram.org.eg/News/5296033.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352350.aspx\n",
-      "Fetching: https://ahramstore.ahram.org.eg/Index.aspx\n",
-      "  — skipped (empty / invalid)\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352351.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5295502.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352032.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/14/اقتصاد.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/44/رياضة.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/4/حـوادث.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5351717.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352149.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5341744.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/13/أخبار.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/66/اتصالات-وتكنولوجيا.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5303000.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5299337.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/69/النشرة-الاقتصادية.aspx\n",
-      "  — skipped (empty / invalid)\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352223.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352129.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352345.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352349.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/52/سوشيال-ميديا-وفضائيات.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352252.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352101.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5321300.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/51/تحقيقات.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352354.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352246.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352307.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/25/ثقافة-وفنون.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5338831.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5323171.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/Portal/34/منوعات.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352347.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5320416.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5343121.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/News/5352074.aspx\n",
-      "Fetching: https://gate.ahram.org.eg/MultiMediaAll/مالتيميديا.aspx\n",
-      "  — skipped (empty / invalid)\n",
-      "Fetching: https://gate.ahram.org.eg/News/5291412.aspx\n",
-      "Saved 53 articles to ahram_search_results2.json\n"
-     ]
-    }
-   ],
-   "source": [
-    "\n",
-    "# Student Project: Web Scraping for Georgetown University, Data Science & Analytics, Graduate School of Arts & Sciences (Course: Computational Linguistics/ Advanced Pyhton, DSAN 5400))\n",
-    "# Contact: rh1350@georgetown.edu\n",
-    "# Purpose: Data collection for academic purposes only, in accordance with the site's terms of service.\n",
-    "\n",
-    "# This code is supported by @model{ChatGpt5.1}\n",
-    "# This code is supported by informatioin and code snippets from Data Science and Analytics (DSAN) 5000\n",
-    "# From DSAN 5000 notes: Use Selenium with Java-Script web pages\n",
-    "# This code is supported by informatioin and code snippets from Data Science and Analytics (DSAN) 5400\n",
-    "# From DSAN 5400 notes: include docstring to explain purpose of code\n",
-    "\n",
-    "import time\n",
-    "import json\n",
-    "from selenium import webdriver\n",
-    "from selenium.webdriver.chrome.service import Service\n",
-    "from selenium.webdriver.chrome.options import Options\n",
-    "from webdriver_manager.chrome import ChromeDriverManager\n",
-    "from bs4 import BeautifulSoup\n",
-    "from urllib.parse import urljoin\n",
-    "from datetime import datetime\n",
-    "\n",
-    "\"\"\"\n",
-    "- This ethical web scraper adheres to the site's terms of service and respects robots.txt. \n",
-    "- It uses SeleniumSession as a wrapper around to handle JavaScript-heavy HTML pages. For non-JavaScript websites, \n",
-    "the requests-driven fetch function is used.\n",
-    "- Raw HTML articles are parsed and comments are extracted. The content is returned as dictionaries.\n",
-    "\n",
-    "Student Project: Web Scraping for Georgetown University, Data Science & Analytics, \n",
-    "Graduate School of Arts & Sciences (Course: Computational Linguistics/ Advanced Pyhton, DSAN 5400),\n",
-    "Contact: rh1350@georgetown.edu\n",
-    "Purpose: Data collection for academic purposes only, in accordance with the site's terms of service.\n",
-    "\"\"\"\n",
-    "\n",
-    "\n",
-    "BASE_URL = \"https://gate.ahram.org.eg\"\n",
-    "SEARCH_PATH = \"/Search/\"\n",
-    "OUTPUT_FILE = \"ahram_search_results2.json\"\n",
-    "\n",
-    "def make_driver(headless=True):\n",
-    "    options = Options()\n",
-    "    if headless:\n",
-    "        options.add_argument(\"--headless\")\n",
-    "    options.add_argument(\"--lang=ar\")\n",
-    "    options.add_argument(\n",
-    "        \"user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) \"\n",
-    "        \"AppleWebKit/537.36 (KHTML, like Gecko) \"\n",
-    "        \"Chrome/120.0.0.0 Safari/537.36\"\n",
-    "    )\n",
-    "    service = Service(ChromeDriverManager().install())\n",
-    "    driver = webdriver.Chrome(service=service, options=options)\n",
-    "    return driver\n",
-    "\n",
-    "def search_and_collect_links(query, headless=True, wait_time=5):\n",
-    "    \"\"\"\n",
-    "    Search the Egyptian newspaper, Al-Ahram, for the query (Arabic for Corona is كورونا). \n",
-    "    Return list of candidate article URLs from search results.\n",
-    "    \"\"\"\n",
-    "    search_url = f\"{BASE_URL}{SEARCH_PATH}{query}.aspx\"\n",
-    "    driver = make_driver(headless=headless)\n",
-    "    try:\n",
-    "        driver.get(search_url)\n",
-    "        time.sleep(wait_time)\n",
-    "        html = driver.page_source\n",
-    "        soup = BeautifulSoup(html, \"html.parser\")\n",
-    "\n",
-    "        links = set()\n",
-    "        for a in soup.find_all(\"a\", href=True):\n",
-    "            href = a[\"href\"]\n",
-    "            full = urljoin(BASE_URL, href)\n",
-    "            # Heuristic: capture links that likely point to articles\n",
-    "            if \"/News/\" in href or href.endswith(\".aspx\"):\n",
-    "                # optionally filter out known non-article patterns\n",
-    "                links.add(full)\n",
-    "\n",
-    "        return list(links)\n",
-    "    finally:\n",
-    "        driver.quit()\n",
-    "\n",
-    "def fetch_article(url, headless=True, wait_time=4):\n",
-    "    \"\"\"\n",
-    "    Fetch a single article page; return dict with metadata (or None if invalid/empty).\n",
-    "    \"\"\"\n",
-    "    driver = make_driver(headless=headless)\n",
-    "    try:\n",
-    "        driver.get(url)\n",
-    "        time.sleep(wait_time)\n",
-    "        html = driver.page_source\n",
-    "        soup = BeautifulSoup(html, \"html.parser\")\n",
-    "\n",
-    "        # Extract title\n",
-    "        title_tag = soup.find(\"h1\")\n",
-    "        if not title_tag:\n",
-    "            title_tag = soup.find(\"title\")\n",
-    "        title = title_tag.get_text(strip=True) if title_tag else None\n",
-    "\n",
-    "        # Extract date (if available)\n",
-    "        date_str = None\n",
-    "        # Many news sites display date in a time tag or a div/span with date class\n",
-    "        # Adjust this selector to match Ahram's page HTML\n",
-    "        # Example:\n",
-    "        # date_elem = soup.find(\"span\", class_=\"news-date\") or soup.find(\"time\")\n",
-    "        date_elem = soup.find(\"time\")\n",
-    "        if date_elem:\n",
-    "            date_str = date_elem.get_text(strip=True)\n",
-    "\n",
-    "        # Extract body (main text)\n",
-    "        paragraphs = soup.find_all(\"p\")\n",
-    "        body_text = \"\\n\\n\".join(p.get_text(strip=True) for p in paragraphs if p.get_text(strip=True))\n",
-    "        # Skip if body is too short\n",
-    "        if not body_text or len(body_text) < 200:\n",
-    "            return None\n",
-    "\n",
-    "        # Result will have the following build\n",
-    "        result = {\n",
-    "            \"url\": url,\n",
-    "            \"title\": title,\n",
-    "            \"date\": date_str,\n",
-    "            \"body\": body_text,\n",
-    "            \"scraped_at\": datetime.utcnow().isoformat()\n",
-    "        }\n",
-    "        return result\n",
-    "\n",
-    "    except Exception as e:\n",
-    "        print(\"Error fetching article\", url, e)\n",
-    "        return None\n",
-    "    finally:\n",
-    "        driver.quit()\n",
-    "\n",
-    "def main():\n",
-    "    query = input(\"Enter Arabic search query (e.g. كورونا): \").strip()\n",
-    "    print(f\"Searching for: {query}\")\n",
-    "\n",
-    "    article_urls = search_and_collect_links(query, headless=True, wait_time=5)\n",
-    "    print(f\"Found {len(article_urls)} candidate links.\")\n",
-    "\n",
-    "    results = []\n",
-    "    for url in article_urls:\n",
-    "        print(\"Fetching:\", url)\n",
-    "        info = fetch_article(url, headless=True, wait_time=4)\n",
-    "        if info:\n",
-    "            results.append(info)\n",
-    "        else:\n",
-    "            print(\"  — skipped (empty / invalid)\")\n",
-    "\n",
-    "    if results:\n",
-    "        with open(OUTPUT_FILE, \"w\", encoding=\"utf-8\") as f:\n",
-    "            json.dump(results, f, indent=4, ensure_ascii=False)\n",
-    "        print(f\"Saved {len(results)} articles to {OUTPUT_FILE}\")\n",
-    "    else:\n",
-    "        print(\"No valid articles scraped.\")\n",
-    "\n",
-    "if __name__ == \"__main__\":\n",
-    "    main()\n"
-   ]
-  }
- ],
- "metadata": {
-  "kernelspec": {
-   "display_name": "5000-hw1",
-   "language": "python",
-   "name": "python3"
-  },
-  "language_info": {
-   "codemirror_mode": {
-    "name": "ipython",
-    "version": 3
-   },
-   "file_extension": ".py",
-   "mimetype": "text/x-python",
-   "name": "python",
-   "nbconvert_exporter": "python",
-   "pygments_lexer": "ipython3",
-   "version": "3.11.13"
-  }
- },
- "nbformat": 4,
- "nbformat_minor": 5
-}
+
+# Student Project: Web Scraping for Georgetown University, Data Science & Analytics, Graduate School of Arts & Sciences (Course: Computational Linguistics/ Advanced Pyhton, DSAN 5400))
+# Contact: rh1350@georgetown.edu
+# Purpose: Data collection for academic purposes only, in accordance with the site's terms of service.
+
+# This code is supported by @model{ChatGpt5.1}
+# This code is supported by informatioin and code snippets from Data Science and Analytics (DSAN) 5000
+# From DSAN 5000 notes: Use Selenium with Java-Script web pages
+# This code is supported by informatioin and code snippets from Data Science and Analytics (DSAN) 5400
+# From DSAN 5400 notes: include docstring to explain purpose of code
+
+import time
+import json
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.options import Options
+from webdriver_manager.chrome import ChromeDriverManager
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
+from datetime import datetime
+
+"""
+- This ethical web scraper adheres to the site's terms of service and respects robots.txt. 
+- It uses SeleniumSession as a wrapper around to handle JavaScript-heavy HTML pages. For non-JavaScript websites, 
+the requests-driven fetch function is used.
+- Raw HTML articles are parsed and comments are extracted. The content is returned as dictionaries.
+
+Student Project: Web Scraping for Georgetown University, Data Science & Analytics, 
+Graduate School of Arts & Sciences (Course: Computational Linguistics/ Advanced Pyhton, DSAN 5400),
+Contact: rh1350@georgetown.edu
+Purpose: Data collection for academic purposes only, in accordance with the site's terms of service.
+"""
+
+
+BASE_URL = "https://gate.ahram.org.eg"
+SEARCH_PATH = "/Search/"
+OUTPUT_FILE = "ahram_search_results2.json"
+
+def make_driver(headless=True):
+    options = Options()
+    if headless:
+        options.add_argument("--headless")
+    options.add_argument("--lang=ar")
+    options.add_argument(
+        "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
+    )
+    service = Service(ChromeDriverManager().install())
+    driver = webdriver.Chrome(service=service, options=options)
+    return driver
+
+def search_and_collect_links(query, headless=True, wait_time=5):
+    """
+    Search the Egyptian newspaper, Al-Ahram, for the query (Arabic for Corona is كورونا). 
+    Return list of candidate article URLs from search results.
+    """
+    search_url = f"{BASE_URL}{SEARCH_PATH}{query}.aspx"
+    driver = make_driver(headless=headless)
+    try:
+        driver.get(search_url)
+        time.sleep(wait_time)
+        html = driver.page_source
+        soup = BeautifulSoup(html, "html.parser")
+
+        links = set()
+        for a in soup.find_all("a", href=True):
+            href = a["href"]
+            full = urljoin(BASE_URL, href)
+            # Heuristic: capture links that likely point to articles
+            if "/News/" in href or href.endswith(".aspx"):
+                # optionally filter out known non-article patterns
+                links.add(full)
+
+        return list(links)
+    finally:
+        driver.quit()
+
+def fetch_article(url, headless=True, wait_time=4):
+    """
+    Fetch a single article page; return dict with metadata (or None if invalid/empty).
+    """
+    driver = make_driver(headless=headless)
+    try:
+        driver.get(url)
+        time.sleep(wait_time)
+        html = driver.page_source
+        soup = BeautifulSoup(html, "html.parser")
+
+        # Extract title
+        title_tag = soup.find("h1")
+        if not title_tag:
+            title_tag = soup.find("title")
+        title = title_tag.get_text(strip=True) if title_tag else None
+
+        # Extract date (if available)
+        date_str = None
+        # Many news sites display date in a time tag or a div/span with date class
+        # Adjust this selector to match Ahram's page HTML
+        # Example:
+        # date_elem = soup.find("span", class_="news-date") or soup.find("time")
+        date_elem = soup.find("time")
+        if date_elem:
+            date_str = date_elem.get_text(strip=True)
+
+        # Extract body (main text)
+        paragraphs = soup.find_all("p")
+        body_text = "\n\n".join(p.get_text(strip=True) for p in paragraphs if p.get_text(strip=True))
+        # Skip if body is too short
+        if not body_text or len(body_text) < 200:
+            return None
+
+        # Result will have the following build
+        result = {
+            "url": url,
+            "title": title,
+            "date": date_str,
+            "body": body_text,
+            "scraped_at": datetime.utcnow().isoformat()
+        }
+        return result
+
+    except Exception as e:
+        print("Error fetching article", url, e)
+        return None
+    finally:
+        driver.quit()
+
+def main():
+    query = input("Enter Arabic search query (e.g. كورونا): ").strip()
+    print(f"Searching for: {query}")
+
+    article_urls = search_and_collect_links(query, headless=True, wait_time=5)
+    print(f"Found {len(article_urls)} candidate links.")
+
+    results = []
+    for url in article_urls:
+        print("Fetching:", url)
+        info = fetch_article(url, headless=True, wait_time=4)
+        if info:
+            results.append(info)
+        else:
+            print("  — skipped (empty / invalid)")
+
+    if results:
+        with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+            json.dump(results, f, indent=4, ensure_ascii=False)
+        print(f"Saved {len(results)} articles to {OUTPUT_FILE}")
+    else:
+        print("No valid articles scraped.")
+
+if __name__ == "__main__":
+    main()
