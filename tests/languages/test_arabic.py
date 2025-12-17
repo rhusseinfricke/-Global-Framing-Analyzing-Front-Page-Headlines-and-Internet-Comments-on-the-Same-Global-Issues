@@ -1,4 +1,4 @@
-# The following tests were provided by ChatGpt:
+# The following tests were provided by ChatGPT @model{ChatGPT5.1}:
 
 from source import text_util as tu
 
